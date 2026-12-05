@@ -118,12 +118,15 @@
 
   function WhatItIsPart({ part, canGoNext, onNext }) {
     const [isSimple, setIsSimple] = useState(false);
+    const [animDone, setAnimDone] = useState(false);
     const explanation = pickText(part, ["explanation", "text", "body"]);
     const simpleText = pickText(part, ["simplified", "simple", "simpleText", "analogy"], explanation);
     const visualKey = isSimple ? part.simpleVisualKey || part.visualKey : part.visualKey;
+    const nextUnlocked = part.requiresCompletion === true ? animDone : true;
+    const visualState = part.requiresCompletion === true ? { complete: () => setAnimDone(true) } : {};
 
     return (
-      <PartShell canGoNext={canGoNext} nextUnlocked={true} onNext={onNext} forceNext={true}>
+      <PartShell canGoNext={canGoNext} nextUnlocked={nextUnlocked} onNext={onNext} forceNext={true}>
         <div style={styles.partHeader}>
           <p style={styles.partLabel}>What it is</p>
           <button type="button" onClick={() => setIsSimple((value) => !value)} style={styles.smallButton}>
@@ -131,7 +134,7 @@
           </button>
         </div>
         <p style={styles.bodyText}>{isSimple ? simpleText : explanation}</p>
-        <VisualFrame visualKey={visualKey} part={part} state={isSimple ? "simple" : "detail"} />
+        <VisualFrame visualKey={visualKey} part={part} state={visualState} />
       </PartShell>
     );
   }

@@ -4,7 +4,7 @@ window.ChartiqLessons.push(
     module: "candlesticks",
     part: 1,
     type: "whatitis",
-    heading: "Candlestick",
+    heading: "What it is",
     explanation:
       "A candlestick shows you what a price did during a set period of time. Green means it closed higher than it opened. Red means it closed lower. The body shows the move. The wicks show the extremes.",
     simplified:
@@ -14,18 +14,13 @@ window.ChartiqLessons.push(
   {
     module: "candlesticks",
     part: 2,
-    type: "signals",
-    bull: {
-      heading: "Bullish signal",
-      visualKey: "candle_bull",
-      tip:
-        "Watch for a long lower wick on a green candle. It often means sellers tried to push the price down but buyers stepped in hard and took control.",
-    },
-    bear: {
-      heading: "Bearish signal",
-      visualKey: "candle_bear",
-      tip:
-        "Watch for a long upper wick on a red candle. It often means buyers tried to push the price up but sellers pushed it straight back down.",
-    },
+    type: "whatitis",
+    requiresCompletion: true,
+    heading: "Every candle works the same way",
+    explanation:
+      "Open, close, high, low. Every candle records the same four things. It shows what happened during that period. It says nothing about what comes next.",
+    simplified:
+      "The shape changes. The four things it records never do. And none of them are a prediction.",
+    visualKey: "candle_labels",
   }
 );

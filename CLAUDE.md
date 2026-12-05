@@ -4,6 +4,10 @@ This file is the law. Read it before touching anything. Every rule here exists b
 
 Session startup rule: after reading this file, read `STATE.md`. Treat `STATE.md` as the current project-state source of truth unless it conflicts with this file. If they conflict, this file wins.
 
+Read PRODUCT.md before any content, curriculum, or visual decision. It
+defines what Chartiq is for and what it refuses to be. Where it conflicts
+with this file on product intent, PRODUCT.md wins.
+
 ---
 
 ## Project overview
@@ -77,12 +81,11 @@ All cross-file communication happens via window globals. If a new global is intr
 
 ## Curriculum rules
 
-**The 4-part lesson format is locked. Never add a fifth part.**
-Every lesson has exactly four parts in this order:
-1. What it is - 2 sentences max, zero jargon
-2. The visual - chart showing the concept, labelled simply
-3. Leo's tip - one actionable signal to watch for, never a definition
-4. One question - reinforces only what was taught in this lesson
+**Modules follow a flexible part structure.**
+Part 1 is always what it is. The final part is always an honest caveat about
+what the indicator does not tell you. Parts in between cover as many distinct
+concepts as the indicator genuinely needs, one concept per part. Do not pad,
+do not compress two concepts into one part.
 
 **No lesson may reference another indicator by name.**
 Each module teaches in isolation. A candlestick lesson never mentions RSI. An MACD lesson never mentions Bollinger Bands.
@@ -90,15 +93,22 @@ Each module teaches in isolation. A candlestick lesson never mentions RSI. An MA
 **No lesson screen may require scrolling.**
 Everything must fit on one screen. If content does not fit, it is too long. Cut it.
 
-**Leo's tip is always a signal, never a fact.**
-"Watch for X. It often means Y is about to happen." That is a tip. "X was developed by Y in 1979" is not a tip. If it reads like a textbook, rewrite it.
+**Leo's signals describe, they do not instruct.**
+Leo's signals describe what is on screen and what it usually means. They
+never instruct the user to act and never predict. Say what the shape is
+and what it tends to follow. Do not say "watch for", "look out for", or
+any equivalent.
+
+**Copy is British English, plain, and never "simply" or "just".**
+British English spelling throughout. No jargon without a plain definition in
+the same breath. Headers describe what is on screen, not what to conclude
+from it.
 
 **The drill only tests what this lesson taught.**
 Not what was taught two lessons ago. Not what users should already know. Only what appeared on this screen.
 
-**New modules drop into Level 3 or Level 4. Levels 1 and 2 never change.**
+**New modules drop into Level 3 or Level 4. Level 1 never changes.**
 - Level 1: module/lesson/drill structure
-- Level 2: the 4-part lesson format
 - Level 3: current 8 indicator modules
 - Level 4: future modules (patterns, Fibonacci, multi-indicator)
 
@@ -122,7 +132,7 @@ In learning order:
 
 - No lesson screen requires scrolling.
 - Charts use TradingView colour conventions: green (#26a69a) for bullish, red (#ef5350) for bearish, dark background (#131722).
-- Leo appears on every lesson screen as a character giving the tip, not a pet system, just a presence.
+- Leo appears on every lesson screen as the voice delivering the lesson, not a pet system, just a presence. He explains like an old friend, never like a textbook or a trading guru.
 - The trade screen uses real candlesticks, not line charts.
 
 ---
@@ -181,7 +191,7 @@ Mobile first. Always. The only target is 390px wide 700px tall. No horizontal sc
 
 ### Canvas and chart rules
 
-Every candle must have a body, an upper wick, and a lower wick. No plain filled rectangles as candles. Minimum body width: 24px. Minimum wick width: 1.5px. All canvas drawings use relative proportions, not hardcoded pixel values. Exception: label y-positions may be hardcoded only when they must align precisely to specific canvas draw coordinates. Minimum 36px vertical gap between labels on any annotated visual. Label lines must connect precisely to the element they describe. No label text rendered directly onto canvas. Labels go in the React layer. No axes, no gridlines, no price numbers unless the part specifically requires them.
+Every candle must have a body, an upper wick, and a lower wick. No plain filled rectangles as candles. Minimum body width: 24px. Minimum wick width: 1.5px. All canvas drawings use relative proportions, not hardcoded pixel values. Exception: label y-positions may be hardcoded only when they must align precisely to specific canvas draw coordinates. Minimum 36px vertical gap between labels on any annotated visual. Label lines must connect precisely to the element they describe. No label text rendered directly onto canvas. Labels go in the React layer. No axes, no gridlines, no price numbers unless the part specifically requires them. No shaded fill regions between price and an indicator line. To highlight something: dim everything else by opacity, and optionally add one small contained marker. Nothing further.
 
 ### Cards
 
