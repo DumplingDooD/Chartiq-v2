@@ -158,6 +158,35 @@
     );
   }
 
+  function BollingerPart({ part, canGoNext, onNext }) {
+    const [isSimple, setIsSimple] = useState(false);
+    const Visual = getVisualComponent(part.visualKey);
+    const explanation = pickText(part, ["explanation", "text", "body"]);
+    const simpleText = pickText(part, ["simplified", "simple", "simpleText"], explanation);
+    const hasSimpleText = simpleText && simpleText !== explanation;
+
+    return (
+      <PartShell canGoNext={canGoNext} nextUnlocked={true} onNext={onNext} forceNext={true}>
+        <section style={styles.bollingerLesson}>
+          <section style={styles.bollingerVisualFrame}>
+            {Visual ? <Visual part={part} state="detail" /> : <p style={styles.visualText}>Visual placeholder</p>}
+          </section>
+          <section style={styles.bollingerExplanation}>
+            <div style={styles.bollingerExplanationHeader}>
+              <p style={styles.partLabel}>{part.heading || "Bollinger Bands"}</p>
+              {hasSimpleText ? (
+                <button type="button" onClick={() => setIsSimple((value) => !value)} style={styles.bollingerSmallButton}>
+                  {isSimple ? "More detail" : "Simplify"}
+                </button>
+              ) : null}
+            </div>
+            <p style={styles.bollingerText}>{isSimple ? simpleText : explanation}</p>
+          </section>
+        </section>
+      </PartShell>
+    );
+  }
+
   function RealPart({ part, canGoNext, onNext }) {
     const [side, setSide] = useState("bull");
     const [failed, setFailed] = useState(false);
@@ -342,6 +371,10 @@
   function PartScreen({ part, canGoNext, onNext }) {
     const type = getPartType(part);
 
+    if (part.module === "bollinger_bands") {
+      return <BollingerPart part={part} canGoNext={canGoNext} onNext={onNext} />;
+    }
+
     if (type === "whatitis") {
       return <WhatItIsPart part={part} canGoNext={canGoNext} onNext={onNext} />;
     }
@@ -390,6 +423,7 @@
     support_resistance: "Support & Resistance",
     macd: "MACD",
     rsi: "RSI",
+    bollinger_bands: "Bollinger Bands",
   };
 
   function getModuleDisplayName(moduleKey) {
@@ -680,6 +714,60 @@
       borderRadius: "8px",
       border: "1px solid #E5E0DB",
       background: "#131722",
+    },
+    bollingerLesson: {
+      minHeight: 0,
+      display: "grid",
+      gridTemplateRows: "minmax(300px, 1fr) auto",
+      gap: "10px",
+      overflow: "hidden",
+    },
+    bollingerVisualFrame: {
+      minHeight: "300px",
+      display: "grid",
+      placeItems: "stretch",
+      overflow: "hidden",
+      borderRadius: "8px",
+      border: "1px solid #E5E0DB",
+      background: "#131722",
+    },
+    bollingerExplanation: {
+      minHeight: "112px",
+      maxHeight: "138px",
+      display: "grid",
+      alignContent: "start",
+      gap: "7px",
+      overflow: "hidden",
+      borderRadius: "8px",
+      padding: "10px",
+      background: "#F7F4EF",
+      border: "1px solid #E5E0DB",
+    },
+    bollingerExplanationHeader: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
+      minWidth: 0,
+    },
+    bollingerText: {
+      margin: 0,
+      color: "#1A1A1A",
+      fontSize: "13.4px",
+      lineHeight: 1.22,
+      whiteSpace: "pre-line",
+      overflow: "hidden",
+    },
+    bollingerSmallButton: {
+      flex: "0 0 auto",
+      border: "1px solid #1A1A1A",
+      borderRadius: "7px",
+      padding: "5px 9px",
+      background: "#FFFFFF",
+      color: "#1A1A1A",
+      fontSize: "12px",
+      fontWeight: 700,
+      cursor: "pointer",
     },
     signalCard: {
       display: "grid",
